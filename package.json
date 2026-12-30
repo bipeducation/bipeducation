@@ -1,0 +1,28 @@
+{
+  "name": "bipe-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "^5",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  },
+  "devDependencies": {
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3"
+  },
+  "main": "next.config.ts",
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
