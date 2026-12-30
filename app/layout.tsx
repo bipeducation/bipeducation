@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { basePath } from "@/lib/site";
 import "./globals.css";
 
 const archivo = localFont({
@@ -18,7 +19,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://bipeducation.com"),
   title,
   description,
-  alternates: { canonical: "/" },
+  // The draft on GitHub Pages stays out of search engines. The real domain has no
+  // base path, so this switches itself off there.
+  ...(basePath ? { robots: { index: false, follow: false } } : { alternates: { canonical: "/" } }),
   openGraph: { title, description, url: "/", siteName: "BIPE", locale: "en_GB", type: "website", images: ["/images/corporate-training.jpg"] },
 };
 

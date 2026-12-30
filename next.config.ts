@@ -6,6 +6,7 @@ const staticExport = process.env.STATIC_EXPORT === "1";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   ...(staticExport ? { output: "export", images: { unoptimized: true } } : {}),
 };
 

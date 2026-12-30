@@ -1,5 +1,10 @@
 // All homepage wording, links and contact details live in this file.
 
+// Set only for the GitHub Pages draft, which lives under /bipeducation. Empty on the real domain.
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+// Files in public/ need the base path added by hand.
+export const asset = (path: string) => `${basePath}${path}`;
+
 // Inner pages have not been rebuilt yet, so links go to the current website.
 // As each page is rebuilt here, change its link to a local path such as "/dba".
 const CURRENT_SITE = "https://bipeducation.com";
