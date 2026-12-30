@@ -2,7 +2,7 @@ import Image from "next/image";
 import EnquiryForm from "@/components/EnquiryForm";
 import Header from "@/components/Header";
 import StartingPoint from "@/components/StartingPoint";
-import { books, contact, links, programmes, recognition, services, social, whatsappLink } from "@/lib/site";
+import { asset, books, contact, links, programmes, recognition, services, social, whatsappLink } from "@/lib/site";
 
 const organisation = {
   "@context": "https://schema.org",
@@ -31,7 +31,7 @@ function HeroMark() {
         <clipPath id="disc"><circle cx="300" cy="300" r="300" /></clipPath>
       </defs>
       <g clipPath="url(#disc)">
-        <image href="/images/graduate.jpg" width="600" height="600" preserveAspectRatio="xMidYMid slice" />
+        <image href={asset("/images/graduate.jpg")} width="600" height="600" preserveAspectRatio="xMidYMid slice" />
         <g transform="rotate(-45 300 300)" strokeLinecap="round" fill="none">
           <path d="M-120 82H150" stroke="#fff" strokeWidth="84" />
           <path d="M-120 82H150" stroke="#1f4e9e" strokeWidth="56" />
@@ -71,7 +71,7 @@ export default function Home() {
         <section className="recognition wrap" aria-label="Recognition and partners">
           {recognition.map((r) => (
             <div key={r.name}>
-              <Image src={r.src} alt="" width={r.w} height={r.h} />
+              <Image src={asset(r.src)} alt="" width={r.w} height={r.h} />
               <p><strong>{r.name}</strong>{r.note}</p>
             </div>
           ))}
@@ -103,7 +103,7 @@ export default function Home() {
         </section>
 
         <section className="wrap section person" id="dr-zaman">
-          <Image src="/images/dr-asif-zaman.jpg" alt="Portrait of Dr Asif Zaman" width={896} height={1152} sizes="(max-width: 800px) 90vw, 440px" />
+          <Image src={asset("/images/dr-asif-zaman.jpg")} alt="Portrait of Dr Asif Zaman" width={896} height={1152} sizes="(max-width: 800px) 90vw, 440px" />
           <div>
             <h2>Led by Dr Asif Zaman, PhD</h2>
             <p className="lead">
@@ -126,7 +126,7 @@ export default function Home() {
         </section>
 
         <section className="navy" id="corporate">
-          <Image src="/images/corporate-training.jpg" alt="A training session around a long boardroom table" width={1800} height={1200} sizes="(max-width: 900px) 100vw, 50vw" />
+          <Image src={asset("/images/corporate-training.jpg")} alt="A training session around a long boardroom table" width={1800} height={1200} sizes="(max-width: 900px) 100vw, 50vw" />
           <div className="section">
             <h2>Training and consultancy for organisations</h2>
             <ul className="services">
@@ -142,7 +142,7 @@ export default function Home() {
           <div className="books">
             {books.map((b) => (
               <article key={b.title}>
-                <Image src={b.src} alt={`Cover of ${b.title}`} width={640} height={1023} sizes="220px" />
+                <Image src={asset(b.src)} alt={`Cover of ${b.title}`} width={640} height={1023} sizes="220px" />
                 <div>
                   <h3>{b.title}</h3>
                   <p><strong>{b.subtitle}</strong></p>
@@ -172,7 +172,7 @@ export default function Home() {
 
       <footer className="wrap footer">
         <div>
-          <Image src="/images/bipe-logo.png" alt="BIPE Consulting Ltd" width={600} height={219} />
+          <Image src={asset("/images/bipe-logo.png")} alt="BIPE Consulting Ltd" width={600} height={219} />
           <p>British Institute of Postgraduate Education (BIPE), Cardiff</p>
         </div>
         <nav aria-label="Programmes">

@@ -17,6 +17,12 @@ Links to inner pages currently point to the existing WordPress site. Rebuild tho
 
 The enquiry form opens WhatsApp or email with the message filled in. It does not send or store anything itself.
 
+## Draft on GitHub Pages
+
+Every change to `main` is published to https://bipeducation.github.io/bipeducation/ by
+`.github/workflows/pages.yml`. That copy tells search engines not to list it. The normal
+build does not, so nothing needs changing at launch.
+
 ## Hosting
 
 Made for GoDaddy Node.js Hosting (a separate product from Managed WordPress): connect this

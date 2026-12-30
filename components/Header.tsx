@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { links, programmes, whatsappLink } from "@/lib/site";
+import { asset, links, programmes, whatsappLink } from "@/lib/site";
 
 const sections = [
   ["Corporate", "#corporate"],
@@ -40,7 +40,7 @@ export default function Header() {
     <header className="header" ref={header}>
       <div className="wrap header-row">
         <a href="#top" className="logo" onClick={close}>
-          <Image src="/images/bipe-logo.png" alt="BIPE Consulting Ltd, home" width={600} height={219} loading="eager" />
+          <Image src={asset("/images/bipe-logo.png")} alt="BIPE Consulting Ltd, home" width={600} height={219} loading="eager" />
         </a>
         <nav className="desktop-nav" aria-label="Main">
           <a href="#programmes">Programmes</a>
