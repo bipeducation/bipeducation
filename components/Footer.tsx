@@ -18,6 +18,7 @@ export default function Footer() {
         <nav aria-label="Programmes">
           <h2>Programmes</h2>
           {programmes.map((p) => <Link key={p.id} href={p.href}>{p.name}</Link>)}
+          <Link href="/courses/">Online courses</Link>
           <a href={links.cpd}>CPD courses</a>
         </nav>
         <nav aria-label="Institute">
@@ -34,7 +35,7 @@ export default function Footer() {
         <nav aria-label="Legal">
           <a href={links.privacy}>Privacy policy</a>
           <a href={links.terms}>Terms and conditions</a>
-          <a href={links.account}>My account</a>
+          <Link href="/my-account/">Student login</Link>
         </nav>
       </div>
     </footer>
