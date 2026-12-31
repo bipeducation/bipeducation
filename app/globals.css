@@ -279,6 +279,17 @@ dd { font-weight: 560; }
 .books img { box-shadow: var(--shadow-raised); }
 .books p { margin-top: 10px; font-size: 16px; }
 
+.programme-section > .programme-list { margin-top: 0; }
+.programme-section > .programme-list li { grid-template-columns: auto 1fr; }
+.option-text { margin-top: 8px; max-width: 60ch; }
+.related { margin-top: var(--space-5); padding: 20px 24px; border: var(--border); border-radius: var(--radius); background: var(--white); }
+.related .text-link { margin-left: 6px; padding-block: 0; }
+.photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+.roles { width: 100%; border-collapse: collapse; }
+.roles :is(th, td) { padding: 16px 24px 16px 0; border-bottom: var(--border); text-align: left; vertical-align: top; }
+.roles thead th { border-bottom: var(--rule); color: var(--navy); font: 620 20px/1.3 var(--serif); }
+.roles tbody th { width: 26%; color: var(--slate); font-weight: 400; }
+
 /* Contact */
 .enquire { display: grid; grid-template-columns: 1fr 1.05fr; gap: var(--column-gap); }
 .enquire .lead { margin-block: 20px 32px; }
@@ -326,6 +337,9 @@ dd { font-weight: 560; }
   .stages.two { grid-template-columns: 1fr 1fr; }
   .stages.three { grid-template-columns: repeat(3, 1fr); }
   .stages.four { grid-template-columns: repeat(4, 1fr); }
+  .stages.five { grid-template-columns: repeat(5, 1fr); }
+  .programme .stages.four { grid-template-columns: 1fr 1fr; }
+  .programme .stages.four li:nth-child(2)::after { display: none; }
 }
 @media (max-width: 860px) {
   .hero-grid, .intro, .heading, .feature, .pillars, .partners, .split, .programme, .page-hero, .person, .enquire, .start, .books { grid-template-columns: 1fr; }
@@ -383,4 +397,12 @@ dd { font-weight: 560; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+}
+.after-stages { margin-top: 32px; }
+.table-scroll { margin-top: 36px; overflow-x: auto; }
+.reasons:has(> :nth-child(5)) { row-gap: 32px; }
+main > .section > h2 + .recognition { margin-top: 36px; }
+@media (max-width: 680px) {
+  .roles :is(th, td) { padding-right: 16px; font-size: 15px; }
+  .roles thead th { font-size: 17px; }
 }

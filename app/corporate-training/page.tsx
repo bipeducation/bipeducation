@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import NextStep from "@/components/NextStep";
 import PageHero from "@/components/PageHero";
 import { asset, books, pageMeta, services } from "@/lib/site";
@@ -25,7 +26,7 @@ export default function Page() {
             {services.map((s) => (
               <li key={s.id} id={s.id}>
                 <h3>{s.name}</h3>
-                <div><p>{s.text}</p><p className="hint">{s.topics.join(", ")}</p></div>
+                <div><p>{s.text}</p><p className="hint">{s.topics.join(", ")}</p>{s.id === "executive-development" && <Link href={s.href} className="text-link">See Executive Education</Link>}</div>
               </li>
             ))}
           </ul>
