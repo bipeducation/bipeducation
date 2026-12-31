@@ -45,7 +45,7 @@ export const starterCourses: StarterCourse[] = [
       "Managers and executives involved in strategic planning and decision-making.",
       "Entrepreneurs and business owners who want to strengthen their strategic skills.",
     ],
-    price: null,
+    price: 200,
     topics: topics.map((t, i) => ({
       title: t.title,
       summary: t.summary,
