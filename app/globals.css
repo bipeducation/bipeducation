@@ -216,7 +216,7 @@ address span span { display: block; }
   .map-row::before, .map[data-branch="consultancy"] .map-row::before { left: 50%; height: auto; bottom: 21.6%; }
   .map-top::after { content: ""; position: absolute; top: 50%; bottom: 0; left: 50%; border-left: 2px solid var(--gold); }
   .map-top .circle { position: relative; }
-  .map-top .circle[aria-pressed="true"]::after { content: ""; position: absolute; top: 50%; left: 100%; width: 16.5%; border-top: 2px solid var(--gold); }
+  .map-top .circle[aria-pressed="true"]::after { content: ""; position: absolute; top: 50%; left: 100%; width: calc(16.5% + 6px); border-top: 2px solid var(--gold); }
   .map-top .circle[aria-pressed="true"]:last-child::after { left: auto; right: 100%; }
   .map-row::after { display: none; }
   .map-row li::before { top: 50%; left: 100%; width: 5.6%; height: 0; border-left: 0; border-top: 2px solid var(--gold); }
