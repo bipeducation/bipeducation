@@ -11,7 +11,9 @@ npm run build && npm start
 - **Shared wording, menus and contact details:** `lib/site.ts`
 - **Homepage circles:** `components/PathwayMap.tsx`
 - **Page text:** `app/<page>/page.tsx`. Page addresses match the WordPress site.
-- **Colours and layout:** `app/globals.css`
+- **Brand colours, fonts, spacing, borders and shadows:** the variables at the top of `app/globals.css`
+- **Programme pages:** add a file in `lib/programmes` and pass it to `components/ProgrammePage.tsx`. `dba.ts` is the example.
+- **Menu:** `mainNav` in `lib/site.ts`. Links that start with `/#` open a homepage section until that page is built.
 - **Photos and logos:** `public/images`
 
 CPD courses, My account, Privacy and Terms still link to the existing WordPress site. Rebuild those

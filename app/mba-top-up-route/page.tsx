@@ -48,7 +48,7 @@ export default function Page() {
               <li>A relevant professional qualification</li>
               <li>Relevant managerial work experience, subject to assessment</li>
             </ul>
-            <p>International applicants also need English at IELTS 5.5 or equivalent.</p>
+            <p>If your earlier study was not in English, you also need to show your level of English. Ask us for the current score.</p>
             <p>If you only want one subject, you can take a single 20-credit unit certificate.</p>
           </div>
         </div>

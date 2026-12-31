@@ -31,16 +31,55 @@ export const links = {
 // Page addresses match the WordPress ones where a page exists there, so that
 // Google results and old links keep working after the domain moves.
 export const programmes = [
-  { id: "uk-mba", name: "British MBA", href: "/mba-top-up-route/" },
-  { id: "masters", name: "European Master’s", href: "/european-masters-programmes/" },
-  { id: "dba", name: "European DBA", href: "/dba-doctorate/" },
-  { id: "teacher-training", name: "Teacher Training", href: "/teacher-training/" },
+  {
+    id: "uk-mba",
+    name: "British MBA",
+    href: "/mba-top-up-route/",
+    summary: "A Level 7 Postgraduate Diploma, then a dissertation stage with a UK partner university, which awards the MBA.",
+    level: "RQF Level 7",
+    credits: "180 UK credits",
+    study: "Online or blended",
+  },
+  {
+    id: "masters",
+    name: "European Master’s",
+    href: "/european-masters-programmes/",
+    summary: "Four routes in business, computing and education, awarded by the Euro American Institute, Malta.",
+    level: "EQF/MQF Level 7",
+    credits: "90 ECTS",
+    study: "Online, from 18 months",
+  },
+  {
+    id: "dba",
+    name: "European DBA",
+    href: "/dba-doctorate/",
+    summary: "Doctoral research on a real organisational problem, awarded by the Euro American Institute, Malta.",
+    level: "EQF/MQF Level 8",
+    credits: "180 ECTS",
+    study: "Online, from 3 years",
+  },
+  {
+    id: "teacher-training",
+    name: "Teacher Training",
+    href: "/teacher-training/",
+    summary: "Short CPD courses for teachers and education managers, with a route to a European Master of Education.",
+    level: "Professional development",
+    credits: "CPD certificate",
+    study: "Many online or blended",
+  },
 ];
 
-export const mainNav = [
-  ...programmes,
-  { id: "consultancy", name: "Consultancy", href: "/corporate-training/" },
-  { id: "about", name: "About", href: "/about-us/" },
+// Links that start with "/#" open a homepage section. Change them to a page
+// address when that page is built.
+export const mainNav: { name: string; href: string; children?: { name: string; href: string }[] }[] = [
+  { name: "Home", href: "/" },
+  { name: "About BIPE", href: "/about-us/" },
+  { name: "Education", href: "/#education", children: programmes },
+  { name: "Executive Education", href: "/#executive-education" },
+  { name: "Consultancy", href: "/corporate-training/" },
+  { name: "Research", href: "/#research" },
+  { name: "Partnerships", href: "/#partnerships" },
+  { name: "Contact", href: "/contact-us/" },
 ];
 
 // The website lists three Master's degrees. The two Computer Science specialisations
@@ -94,8 +133,8 @@ export const starting = [
   {
     id: "level7",
     label: "A Level 7 or postgraduate diploma",
-    title: "Top up to an MBA, or apply for the DBA",
-    text: "A qualifying Level 7 diploma can take you to the MBA dissertation stage. A postgraduate diploma can also meet the DBA entry requirement.",
+    title: "Top up to an MBA, or ask about the DBA",
+    text: "A qualifying Level 7 diploma can take you to the MBA dissertation stage. A full Level 7 qualification may also meet the DBA entry requirement.",
     routes: ["uk-mba", "dba"],
   },
   {
