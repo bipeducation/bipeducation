@@ -44,7 +44,7 @@ export const programmes = [
     id: "masters",
     name: "European Master’s",
     href: "/european-masters-programmes/",
-    summary: "Four routes in business, computing and education, awarded by the Euro American Institute, Malta.",
+    summary: "Three degrees in business, computing and education, awarded by the Euro American Institute, Malta.",
     level: "EQF/MQF Level 7",
     credits: "90 ECTS",
     study: "Online, from 18 months",
@@ -82,8 +82,7 @@ export const mainNav: { name: string; href: string; children?: { name: string; h
   { name: "Contact", href: "/contact-us/" },
 ];
 
-// The website lists three Master's degrees. The two Computer Science specialisations
-// are counted separately to give the four circles in the agreed design.
+// The three European Master’s degrees.
 export const masters = [
   {
     id: "mba",
@@ -93,17 +92,10 @@ export const masters = [
     duration: "18 months full-time or 3 years part-time",
   },
   {
-    id: "ai-data-science",
-    name: "AI & Data Science",
+    id: "computer-science",
+    name: "Computer Science",
     award: "Master of Computer Science (MCS)",
-    text: "Advanced computing with a specialisation in Artificial Intelligence and Data Science.",
-    duration: "18 months, fully online",
-  },
-  {
-    id: "cybersecurity",
-    name: "Cybersecurity",
-    award: "Master of Computer Science (MCS)",
-    text: "Advanced computing with a specialisation in Cybersecurity.",
+    text: "Advanced computing, with a specialisation in Artificial Intelligence and Data Science or in Cybersecurity.",
     duration: "18 months, fully online",
   },
   {
@@ -112,6 +104,20 @@ export const masters = [
     award: "Master of Education (M.Ed)",
     text: "Education leadership and pedagogy, for professionals who shape teaching and learning.",
     duration: "18 months full-time or 48 months part-time",
+  },
+];
+
+// The four numbered circles on the homepage: the European degrees and the British MBA.
+export const mastersCircles = [
+  ...masters.map((m) => ({
+    name: m.name,
+    href: `/european-masters-programmes/#${m.id}`,
+    note: `European ${m.award}: 90 ECTS, ${m.duration}.`,
+  })),
+  {
+    name: "British MBA",
+    href: "/mba-top-up-route/",
+    note: "British MBA: a Level 7 Diploma, then a dissertation stage with a UK partner university. 180 UK credits.",
   },
 ];
 

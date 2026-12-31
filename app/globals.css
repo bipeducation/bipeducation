@@ -159,7 +159,7 @@ strong { font-weight: 650; }
 .map-row li::before, .map-masters li::before { content: ""; position: absolute; left: 50%; top: calc(var(--gap) / -2); height: calc(var(--gap) / 2 - 6px); border-left: 1px solid var(--gold); }
 .map-masters li::before { height: calc(var(--gap) / 2); }
 .map-masters { position: relative; }
-.map-masters::before { left: 37.5%; }
+.map-masters::before { left: 12.5%; width: 25%; border-right: 1px solid var(--gold); } /* from the British MBA and the European Master’s */
 .map-masters h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .map-masters ol { grid-template-columns: repeat(4, 1fr); padding-top: var(--gap); }
 .map-masters li { position: relative; }
