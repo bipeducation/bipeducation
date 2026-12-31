@@ -30,7 +30,7 @@ export default function EnquiryForm() {
       <label htmlFor="interest">I’m interested in</label>
       <select id="interest" name="interest">
         {programmes.map((p) => <option key={p.id}>{p.name}</option>)}
-        <option>Corporate training or consultancy</option>
+        <option>Consultancy or corporate training</option>
         <option>Not sure yet</option>
       </select>
       <label htmlFor="message">Your question <span>(optional)</span></label>

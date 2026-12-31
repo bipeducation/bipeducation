@@ -1,12 +1,11 @@
-// All homepage wording, links and contact details live in this file.
+// Shared wording, links and contact details. Longer page text is in each app/<page>/page.tsx.
 
 // Set only for the GitHub Pages draft, which lives under /bipeducation. Empty on the real domain.
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 // Files in public/ need the base path added by hand.
 export const asset = (path: string) => `${basePath}${path}`;
 
-// Inner pages have not been rebuilt yet, so links go to the current website.
-// As each page is rebuilt here, change its link to a local path such as "/dba".
+// Pages that have not been rebuilt here yet still link to the current WordPress website.
 const CURRENT_SITE = "https://bipeducation.com";
 
 export const contact = {
@@ -18,67 +17,62 @@ export const contact = {
 };
 export const whatsappLink = `https://wa.me/${contact.whatsappNumber}`;
 
+/** WhatsApp link with the first message already written. */
+export const askAbout = (topic: string) =>
+  `${whatsappLink}?text=${encodeURIComponent(`Hello BIPE, I would like to know more about ${topic}.`)}`;
+
 export const links = {
-  about: `${CURRENT_SITE}/about-us/`,
   cpd: `${CURRENT_SITE}/cpd-accredited-courses/`,
   account: `${CURRENT_SITE}/my-account/`,
   privacy: `${CURRENT_SITE}/privacy/`,
   terms: `${CURRENT_SITE}/terms/`,
-  corporate: `${CURRENT_SITE}/corporate-training/`,
 };
 
+// Page addresses match the WordPress ones where a page exists there, so that
+// Google results and old links keep working after the domain moves.
 export const programmes = [
+  { id: "uk-mba", name: "British MBA", href: "/mba-top-up-route/" },
+  { id: "masters", name: "European Master’s", href: "/european-masters-programmes/" },
+  { id: "dba", name: "European DBA", href: "/dba-doctorate/" },
+  { id: "teacher-training", name: "Teacher Training", href: "/teacher-training/" },
+];
+
+export const mainNav = [
+  ...programmes,
+  { id: "consultancy", name: "Consultancy", href: "/corporate-training/" },
+  { id: "about", name: "About", href: "/about-us/" },
+];
+
+// The website lists three Master's degrees. The two Computer Science specialisations
+// are counted separately to give the four circles in the agreed design.
+export const masters = [
   {
-    id: "uk-mba",
-    name: "UK MBA",
-    menuName: "UK MBA (top-up route)",
-    summary:
-      "Complete a Level 7 Diploma, then a final dissertation stage with a partner UK university, which awards the MBA.",
-    facts: [
-      ["Level", "RQF Level 7"],
-      ["Credits", "180 (120 diploma + 60 top-up)"],
-      ["Study", "Online or blended"],
-    ],
-    href: `${CURRENT_SITE}/mba-top-up-route/`,
+    id: "mba",
+    name: "Business Administration",
+    award: "Master of Business Administration (MBA)",
+    text: "Strategic business leadership and management, for professionals moving into senior roles.",
+    duration: "18 months full-time or 3 years part-time",
   },
   {
-    id: "masters",
-    name: "European Master’s",
-    menuName: "European Master’s",
-    summary:
-      "Choose Business Administration, Computer Science or Education. Awarded by our academic partner, the Euro American Institute, Malta.",
-    facts: [
-      ["Level", "EQF/MQF Level 7"],
-      ["Credits", "90 ECTS"],
-      ["Study", "Online, 18 months full-time"],
-    ],
-    href: `${CURRENT_SITE}/european-masters-programmes/`,
+    id: "ai-data-science",
+    name: "AI & Data Science",
+    award: "Master of Computer Science (MCS)",
+    text: "Advanced computing with a specialisation in Artificial Intelligence and Data Science.",
+    duration: "18 months, fully online",
   },
   {
-    id: "dba",
-    name: "Doctor of Business Administration",
-    menuName: "Doctor of Business Administration",
-    summary:
-      "Doctoral research on a real problem from your own organisation or sector, in partnership with the Euro American Institute, Malta.",
-    facts: [
-      ["Level", "EQF/MQF Level 8"],
-      ["Credits", "180 ECTS"],
-      ["Study", "Online, 3 to 3.5 years full-time"],
-    ],
-    href: `${CURRENT_SITE}/dba-doctorate/`,
+    id: "cybersecurity",
+    name: "Cybersecurity",
+    award: "Master of Computer Science (MCS)",
+    text: "Advanced computing with a specialisation in Cybersecurity.",
+    duration: "18 months, fully online",
   },
   {
-    id: "cpd",
-    name: "CPD courses",
-    menuName: "CPD courses",
-    summary:
-      "Shorter courses for managers and executives who want a specific skill rather than a full degree.",
-    facts: [
-      ["Level", "Professional development"],
-      ["Accredited by", "The CPD Certification Service"],
-      ["Study", "Many online or blended"],
-    ],
-    href: links.cpd,
+    id: "education",
+    name: "Education",
+    award: "Master of Education (M.Ed)",
+    text: "Education leadership and pedagogy, for professionals who shape teaching and learning.",
+    duration: "18 months full-time or 48 months part-time",
   },
 ];
 
@@ -93,8 +87,8 @@ export const starting = [
   {
     id: "degree",
     label: "A Bachelor’s degree",
-    title: "Start a Master’s or the UK MBA route",
-    text: "You can normally apply directly for a European Master’s in a related field, or take the Level 7 Diploma that leads to the UK MBA top-up.",
+    title: "Start a Master’s or the British MBA route",
+    text: "You can normally apply directly for a European Master’s in a related field, or take the Level 7 Diploma that leads to the British MBA top-up.",
     routes: ["masters", "uk-mba"],
   },
   {
@@ -122,24 +116,28 @@ export const starting = [
 
 export const services = [
   {
-    name: "Corporate training",
-    text: "Workshops and programmes built around your organisation’s people and priorities.",
-    href: links.corporate,
+    id: "corporate-training",
+    name: "Corporate Training",
+    text: "Workshops and programmes in communication, leadership, time management and team collaboration, built around your organisation’s people and priorities.",
+    topics: ["Interactive workshops", "Real-world case studies", "Hands-on exercises"],
   },
   {
-    name: "Executive development",
-    text: "Leadership education for managers, senior professionals and directors.",
-    href: `${CURRENT_SITE}/books-executive-consultancy/`,
+    id: "executive-development",
+    name: "Executive Development",
+    text: "Leadership education for managers, senior professionals and directors, connecting academic expertise with practical business challenges.",
+    topics: ["Leadership", "Strategic decision-making", "Islamic finance", "Business ethics", "Corporate governance"],
   },
   {
-    name: "Financial decision-making",
-    text: "Budgeting, forecasting and investment decisions for managers outside finance.",
-    href: `${CURRENT_SITE}/financial-decision-making/`,
+    id: "financial-decision-making",
+    name: "Financial Decision-Making",
+    text: "Helps managers outside finance understand what the numbers mean and ask the right questions. Available as half-day or multi-day workshops, or one-to-one coaching.",
+    topics: ["Financial statements", "Budgeting and forecasting", "Variance analysis", "Cash flow", "Investment decisions"],
   },
   {
-    name: "Organisational effectiveness",
-    text: "Personality, strengths, team roles and culture, applied to how your teams perform.",
-    href: `${CURRENT_SITE}/organisational-effectiveness/`,
+    id: "organisational-effectiveness",
+    name: "Organisational Effectiveness",
+    text: "Looks beyond KPIs at the people behind performance, through diagnostics, leadership development and targeted interventions.",
+    topics: ["Strengths", "Personality", "Team roles", "Emotional intelligence", "Culture", "Change readiness"],
   },
 ];
 
@@ -167,3 +165,14 @@ export const social = [
   ["YouTube", "https://www.youtube.com/@BIP-Education786"],
   ["X", "https://x.com/bipeducation786"],
 ];
+
+/** Title, description and canonical address for one page. */
+export function pageMeta(title: string, description: string, path: string) {
+  return {
+    title,
+    description,
+    // The GitHub Pages draft is hidden from search engines, so it has no canonical address.
+    ...(basePath ? {} : { alternates: { canonical: path } }),
+    openGraph: { title, description, url: path, siteName: "BIPE", locale: "en_GB", type: "website" as const, images: [asset("/images/corporate-training.jpg")] },
+  };
+}

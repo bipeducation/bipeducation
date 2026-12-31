@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import { basePath } from "@/lib/site";
 import "./globals.css";
 
@@ -11,26 +13,25 @@ const archivo = localFont({
   fallback: ["Arial", "Helvetica", "sans-serif"],
 });
 
-const title = "BIPE | Postgraduate degrees and corporate training";
-const description =
-  "UK MBA, European Master’s and DBA routes for working professionals, plus CPD courses and corporate training, led by Dr Asif Zaman, PhD.";
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://bipeducation.com"),
-  title,
-  description,
+  title: "BIPE",
   // The draft on GitHub Pages stays out of search engines. The real domain has no
   // base path, so this switches itself off there.
-  ...(basePath ? { robots: { index: false, follow: false } } : { alternates: { canonical: "/" } }),
-  openGraph: { title, description, url: "/", siteName: "BIPE", locale: "en_GB", type: "website", images: ["/images/corporate-training.jpg"] },
+  ...(basePath ? { robots: { index: false, follow: false } } : {}),
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#faf8f1", colorScheme: "light" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={archivo.variable}>
-      <body>{children}</body>
+    <html lang="en-GB" className={archivo.variable} data-scroll-behavior="smooth">
+      <body>
+        <a href="#main" className="skip">Skip to content</a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }

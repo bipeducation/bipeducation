@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { programmes, starting } from "@/lib/site";
 
@@ -24,10 +25,10 @@ export default function StartingPoint() {
         <ul>
           {current.routes.map((r) => {
             const p = programmes.find((x) => x.id === r)!;
-            return <li key={r}><a href={p.href}>{p.name}</a></li>;
+            return <li key={r}><Link href={p.href}>{p.name}</Link></li>;
           })}
         </ul>
-        <a href="#enquire" className="button">Check my eligibility</a>
+        <a href="#enquire" className="button">Ask us to check my eligibility</a>
       </div>
     </div>
   );

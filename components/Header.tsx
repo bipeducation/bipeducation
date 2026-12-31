@@ -1,16 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { asset, links, programmes, whatsappLink } from "@/lib/site";
-
-const sections = [
-  ["Corporate", "#corporate"],
-  ["Dr Asif Zaman", "#dr-zaman"],
-  ["Books", "#books"],
-];
+import { asset, mainNav, whatsappLink } from "@/lib/site";
 
 export default function Header() {
+  const path = usePathname().replace(/\/?$/, "/");
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -39,17 +36,15 @@ export default function Header() {
   return (
     <header className="header" ref={header}>
       <div className="wrap header-row">
-        <a href="#top" className="logo" onClick={close}>
+        <Link href="/" className="logo" onClick={close}>
           <Image src={asset("/images/bipe-logo.png")} alt="BIPE Consulting Ltd, home" width={600} height={219} loading="eager" />
-        </a>
+        </Link>
         <nav className="desktop-nav" aria-label="Main">
-          <a href="#programmes">Programmes</a>
-          {sections.map(([label, href]) => (
-            <a key={href} href={href}>{label}</a>
+          {mainNav.map((p) => (
+            <Link key={p.id} href={p.href} aria-current={path === p.href ? "page" : undefined}>{p.name}</Link>
           ))}
-          <a href={links.account}>My account</a>
         </nav>
-        <a href="#enquire" className="button small" onClick={close}>Enquire</a>
+        <Link href="/contact-us/" className="button small" onClick={close}>Enquire</Link>
         <button
           ref={button}
           type="button"
@@ -62,15 +57,9 @@ export default function Header() {
         </button>
       </div>
       <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile" hidden={!open}>
-        <p>Programmes</p>
-        {programmes.map((p) => (
-          <a key={p.id} href={p.href} className="major" onClick={close}>{p.menuName}</a>
+        {mainNav.map((p) => (
+          <Link key={p.id} href={p.href} aria-current={path === p.href ? "page" : undefined} onClick={close}>{p.name}</Link>
         ))}
-        <p>BIPE</p>
-        {sections.map(([label, href]) => (
-          <a key={href} href={href} onClick={close}>{label}</a>
-        ))}
-        <a href={links.account} onClick={close}>My account</a>
         <a href={whatsappLink} onClick={close}>Message us on WhatsApp</a>
       </nav>
     </header>

@@ -1,6 +1,6 @@
 # BIPE website
 
-Next.js homepage for bipeducation.com.
+Next.js website for bipeducation.com.
 
 ```
 npm install
@@ -8,12 +8,16 @@ npm run dev      # http://localhost:3000
 npm run build && npm start
 ```
 
-- **Wording, links and contact details:** `lib/site.ts`. Longer text is in `app/page.tsx`.
+- **Shared wording, menus and contact details:** `lib/site.ts`
+- **Homepage circles:** `components/PathwayMap.tsx`
+- **Page text:** `app/<page>/page.tsx`. Page addresses match the WordPress site.
 - **Colours and layout:** `app/globals.css`
 - **Photos and logos:** `public/images`
 
-Links to inner pages currently point to the existing WordPress site. Rebuild those pages here
-**before** moving the bipeducation.com domain, or the links will stop working.
+CPD courses, My account, Privacy and Terms still link to the existing WordPress site. Rebuild those
+pages here **before** moving the bipeducation.com domain, or the links will stop working. The old
+`/education/`, `/enroll-now/`, `/entry-requirements-and-fees/`, `/financial-decision-making/`,
+`/organisational-effectiveness/` and `/books-executive-consultancy/` addresses need redirects.
 
 The enquiry form opens WhatsApp or email with the message filled in. It does not send or store anything itself.
 
