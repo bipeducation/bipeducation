@@ -63,6 +63,7 @@ export default function Header() {
               );
             })}
             <li><Link href="/my-account/" aria-current={path === "/my-account/" ? "page" : undefined} onClick={close}>Student login</Link></li>
+            <li><Link href="/ar/" lang="ar" onClick={close}>العربية</Link></li>
           </ul>
         </nav>
         <Link href="/contact-us/" className="button small" onClick={close}>Enquire</Link>
