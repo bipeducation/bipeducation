@@ -69,16 +69,14 @@ export const programmes = [
   },
 ];
 
-// Links that start with "/#" open a homepage section. Change them to a page
-// address when that page is built.
 export const mainNav: { name: string; href: string; children?: { name: string; href: string }[] }[] = [
   { name: "Home", href: "/" },
   { name: "About BIPE", href: "/about-us/" },
   { name: "Education", href: "/#education", children: programmes },
-  { name: "Executive Education", href: "/#executive-education" },
+  { name: "Executive Education", href: "/executive-education/" },
   { name: "Consultancy", href: "/corporate-training/" },
-  { name: "Research", href: "/#research" },
-  { name: "Partnerships", href: "/#partnerships" },
+  { name: "Research", href: "/research/" },
+  { name: "Partnerships", href: "/partnerships/" },
   { name: "Contact", href: "/contact-us/" },
 ];
 
@@ -162,24 +160,28 @@ export const starting = [
 export const services = [
   {
     id: "corporate-training",
+    href: "/corporate-training/#corporate-training",
     name: "Corporate Training",
     text: "Workshops and programmes in communication, leadership, time management and team collaboration, built around your organisation’s people and priorities.",
     topics: ["Interactive workshops", "Real-world case studies", "Hands-on exercises"],
   },
   {
     id: "executive-development",
+    href: "/executive-education/",
     name: "Executive Development",
     text: "Leadership education for managers, senior professionals and directors, connecting academic expertise with practical business challenges.",
     topics: ["Leadership", "Strategic decision-making", "Islamic finance", "Business ethics", "Corporate governance"],
   },
   {
     id: "financial-decision-making",
+    href: "/corporate-training/#financial-decision-making",
     name: "Financial Decision-Making",
     text: "Helps managers outside finance understand what the numbers mean and ask the right questions. Available as half-day or multi-day workshops, or one-to-one coaching.",
     topics: ["Financial statements", "Budgeting and forecasting", "Variance analysis", "Cash flow", "Investment decisions"],
   },
   {
     id: "organisational-effectiveness",
+    href: "/corporate-training/#organisational-effectiveness",
     name: "Organisational Effectiveness",
     text: "Looks beyond KPIs at the people behind performance, through diagnostics, leadership development and targeted interventions.",
     topics: ["Strengths", "Personality", "Team roles", "Emotional intelligence", "Culture", "Change readiness"],
@@ -191,6 +193,7 @@ export const books = [
     title: "Finance for Managers",
     subtitle: "A Concise Guidebook for Improved Business Decision-Making",
     text: "For managers who need to understand the financial information behind business decisions.",
+    topics: ["Cash and profit", "Variance analysis", "Capital allocation", "Margin management", "Decision-driven dashboards"],
     src: "/images/finance-for-managers.jpg",
     href: "https://link.amazon/B09urGgaw",
   },
@@ -198,6 +201,7 @@ export const books = [
     title: "Building the High-Performing Team",
     subtitle: "A Manager’s Guide to Personality, Strengths and Emotional Intelligence",
     text: "A framework for understanding the people and organisational factors that shape team performance.",
+    topics: ["Personality", "Strengths", "Team roles", "Emotional intelligence", "Culture and change readiness"],
     src: "/images/high-performing-team.jpg",
     href: "https://link.amazon/B0azNZNyj",
   },

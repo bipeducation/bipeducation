@@ -106,7 +106,7 @@ export default function Home() {
           <h2>Executive Education</h2>
           <p className="lead">{executive.text}</p>
           <ul className="ticks columns">{[...executive.topics, "Finance for managers"].map((t) => <li key={t}>{t}</li>)}</ul>
-          <Link href="/corporate-training/#executive-development" className="text-link">Executive development at BIPE</Link>
+          <Link href={executive.href} className="text-link">See Executive Education</Link>
         </div>
       </section>
 
@@ -119,7 +119,7 @@ export default function Home() {
           <ul className="pillars">
             {consultancy.map((s) => (
               <li key={s.id}>
-                <h3><Link href={`/corporate-training/#${s.id}`}>{s.name}</Link></h3>
+                <h3><Link href={s.href}>{s.name}</Link></h3>
                 <p>{s.text}</p>
               </li>
             ))}
@@ -131,6 +131,7 @@ export default function Home() {
         <div>
           <h2>Research and Academic Development</h2>
           <p className="lead">Research at BIPE starts with a real management problem and returns to practice.</p>
+          <Link href="/research/" className="text-link">See our research</Link>
           <Image src={asset("/images/library-study.webp")} alt="Postgraduate students working in a library" width={1200} height={800} sizes="(max-width: 860px) 100vw, 40vw" />
         </div>
         <div className="strands">
@@ -167,7 +168,7 @@ export default function Home() {
           <ul className="partners">
             <li><h3>Euro American Institute, Malta</h3><p>Awards the European Master’s and DBA. Licensed as a Higher Education Institution by the Malta Further and Higher Education Authority.</p></li>
             <li><h3>NCC Education, UK</h3><p>Awards the Level 7 Diploma in Business Management that leads to the British MBA. BIPE is an accredited centre.</p></li>
-            <li><h3>Your institution</h3><p>We welcome enquiries from universities, colleges, schools and employers.</p><Link href="/contact-us/" className="text-link">Propose a partnership</Link></li>
+            <li><h3>Your institution</h3><p>We welcome enquiries from universities, colleges, schools and employers.</p><Link href="/partnerships/" className="text-link">See how we work with partners</Link></li>
           </ul>
           <ul className="recognition" aria-label="Registrations and memberships">
             {recognition.map((r) => (

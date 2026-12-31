@@ -12,7 +12,7 @@ const branches: Record<"education" | "consultancy", Item[]> = {
     label: p.id === "teacher-training" ? p.name : `Flexible ${p.name}`,
     note: `${p.level}, ${p.credits}. ${p.study}.`,
   })),
-  consultancy: services.map((s) => ({ href: `/corporate-training/#${s.id}`, label: s.name, note: `${s.topics.slice(0, 3).join(", ")}.` })),
+  consultancy: services.map((s) => ({ href: s.href, label: s.name, note: `${s.topics.slice(0, 3).join(", ")}.` })),
 };
 const hint = {
   education: "Four programme areas, with four Master’s programmes. Choose a circle to open its page.",
