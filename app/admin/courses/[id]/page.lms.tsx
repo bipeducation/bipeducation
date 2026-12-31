@@ -7,9 +7,19 @@ import { requireAdmin } from "@/lib/lms/auth";
 import { lessonsOf, topicsOf, type Course } from "@/lib/lms/courses";
 import { row, rows } from "@/lib/lms/db";
 
-export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+const importResults: Record<string, string> = {
+  added: "The content was added to the course.",
+  some: "The content was added, except for lessons whose titles aren’t in this course.",
+  bad: "That isn’t a course content file, or it is over 30 MB. Nothing was changed.",
+  failed: "Something went wrong part of the way through. You can safely upload the same file again.",
+};
+
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ content?: string }> };
+
+export default async function Page({ params, searchParams }: Props) {
   await requireAdmin();
   const id = Number((await params).id) || 0;
+  const imported = (await searchParams).content ?? "";
   const course = await row<Course>("SELECT * FROM courses WHERE id = ?", [id]);
   if (!course) notFound();
   const [topics, lessons, ready] = await Promise.all([
@@ -90,6 +100,17 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <label htmlFor="new-topic">New topic</label>
           <input id="new-topic" name="title" required maxLength={200} placeholder="Title" />
           <button className="button small">Add topic</button>
+        </form>
+      </section>
+
+      <section id="content">
+        <h2>Add content from a file</h2>
+        <p>If you were given a course content file (.json), upload it here to fill in videos, lesson text and quizzes. It replaces the video and text of the lessons it contains. Quizzes that already have questions stay as they are.</p>
+        {importResults[imported] && <p className={/bad|failed/.test(imported) ? "message error" : "message"} role="status">{importResults[imported]}</p>}
+        <form method="post" action={`/admin/courses/${id}/import/`} encType="multipart/form-data" className="form inline">
+          <label htmlFor="content-file">Course content file</label>
+          <input id="content-file" name="file" type="file" accept=".json" required />
+          <button className="button small">Add content</button>
         </form>
       </section>
 

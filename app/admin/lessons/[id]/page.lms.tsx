@@ -43,7 +43,7 @@ export default async function Page({ params, searchParams }: Props) {
               <input id="minutes" name="minutes" inputMode="numeric" defaultValue={lesson.minutes ?? ""} />
             </>
           )}
-          <label htmlFor="body">{quiz ? "Instructions" : "Lesson text"} <span>(start a line with ## for a heading or - for a bullet)</span></label>
+          <label htmlFor="body">{quiz ? "Instructions" : "Lesson text"} <span>(start a line with ## for a heading, - for a bullet or 1. for a numbered point)</span></label>
           <textarea id="body" name="body" rows={quiz ? 3 : 14} maxLength={200000} defaultValue={lesson.body} />
         </AdminForm>
       </section>
