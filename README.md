@@ -41,6 +41,7 @@ Set these on the hosting, never in this public repository:
 
 - **Videos** are YouTube or Vimeo links. An unlisted YouTube link can be shared by anyone who has it. Vimeo can limit a video to this website.
 - **Handouts** are stored in the database and only sent to enrolled students. Never put course files in `public/`.
+- **Content files:** the course page in the admin area accepts a `.json` file that fills in many lessons at once. The format is in `lib/lms/content.ts`. Content files hold paid material, so keep them out of this repository.
 - **Refunds** are made in Stripe. Then remove the student from the course in `/admin/students/`.
 - **Code:** `lib/lms` (database, logins, payments), `components/lms`, `app/lms.css`. To change the tables, add a new entry at the end of `lib/lms/schema.ts`.
 - Pages ending in `.lms.tsx` exist only on a real server. The GitHub Pages draft uses `.draft.tsx` instead.

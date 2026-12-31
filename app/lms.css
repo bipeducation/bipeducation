@@ -50,6 +50,13 @@
 .files a { display: inline-block; padding-block: 8px; color: var(--navy); font-weight: 600; overflow-wrap: anywhere; }
 .lesson-text { display: grid; gap: 14px; max-width: 66ch; overflow-wrap: anywhere; }
 .lesson-text h2 { margin-top: 18px; font-size: 24px; }
+.lesson-text h3 { margin-top: 8px; font-size: 19px; }
+.lesson-text .numbered { display: grid; gap: 10px; padding-left: 26px; list-style: decimal; }
+.lesson-text .numbered li::marker { color: var(--navy); font-weight: 600; }
+.lesson-text img { width: 100%; max-width: 560px; }
+.text-table { overflow-x: auto; }
+.text-table .roles { font-size: 16px; }
+.text-table .roles thead th { font: 600 15px/1.3 var(--sans); }
 .lesson-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: var(--space-4); padding-top: 24px; border-top: var(--border); }
 .quiz { display: grid; justify-items: start; gap: 28px; margin-top: 20px; }
 .quiz fieldset { width: 100%; }
