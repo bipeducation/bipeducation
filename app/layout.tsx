@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { basePath } from "@/lib/site";
 import "./globals.css";
+import "./lms.css";
 
 const playfair = localFont({
   src: "./fonts/playfair-display.woff2",

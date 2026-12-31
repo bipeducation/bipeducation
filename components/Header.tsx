@@ -62,6 +62,7 @@ export default function Header() {
                 <li key={item.name}><Link href={item.href} aria-current={here ? "page" : undefined} onClick={close}>{item.name}</Link></li>
               );
             })}
+            <li><Link href="/my-account/" aria-current={path === "/my-account/" ? "page" : undefined} onClick={close}>Student login</Link></li>
           </ul>
         </nav>
         <Link href="/contact-us/" className="button small" onClick={close}>Enquire</Link>

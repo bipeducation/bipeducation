@@ -23,7 +23,6 @@ export const askAbout = (topic: string) =>
 
 export const links = {
   cpd: `${CURRENT_SITE}/cpd-accredited-courses/`,
-  account: `${CURRENT_SITE}/my-account/`,
   privacy: `${CURRENT_SITE}/privacy/`,
   terms: `${CURRENT_SITE}/terms/`,
 };
@@ -72,7 +71,7 @@ export const programmes = [
 export const mainNav: { name: string; href: string; children?: { name: string; href: string }[] }[] = [
   { name: "Home", href: "/" },
   { name: "About BIPE", href: "/about-us/" },
-  { name: "Education", href: "/#education", children: programmes },
+  { name: "Education", href: "/#education", children: [...programmes, { name: "Online courses", href: "/courses/" }] },
   { name: "Executive Education", href: "/executive-education/" },
   { name: "Consultancy", href: "/corporate-training/" },
   { name: "Research", href: "/research/" },
