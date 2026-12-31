@@ -36,6 +36,7 @@ export default function Footer() {
           <a href={links.privacy}>Privacy policy</a>
           <a href={links.terms}>Terms and conditions</a>
           <Link href="/my-account/">Student login</Link>
+          <Link href="/ar/" lang="ar">العربية</Link>
         </nav>
       </div>
     </footer>

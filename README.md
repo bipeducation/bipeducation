@@ -23,6 +23,12 @@ pages here **before** moving the bipeducation.com domain, or the links will stop
 
 The enquiry form opens WhatsApp or email with the message filled in. It does not send or store anything itself.
 
+## Arabic section for Saudi Arabia
+
+- `/ar/` has five pages of its own in `app/ar`. They are not translations of the English pages. Courses are taught in English.
+- **Shared wording, menu, Saudi rules and their official sources:** `lib/ar.ts`. Check the sources again before changing the rules.
+- Programme facts repeat `lib/programmes/dba.ts`. Change both together.
+
 ## Online courses and student area
 
 Everything is managed in the browser at `/admin/`: courses, lessons, handouts, quizzes, students. Students
