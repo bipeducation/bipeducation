@@ -1,0 +1,26 @@
+/* Arabic pages: right to left, Arabic fonts first, Latin letters from the English fonts. */
+.ar {
+  --serif: var(--font-amiri), var(--font-playfair), "Traditional Arabic", serif;
+  --sans: var(--font-plex-arabic), var(--font-inter), Tahoma, sans-serif;
+  font-family: var(--sans);
+  line-height: 1.8;
+}
+/* Letter spacing breaks the joins between Arabic letters. */
+.ar :is(h1, h2, h3) { font-weight: 700; letter-spacing: 0; line-height: 1.4; }
+.ar h2 { max-width: 24ch; }
+.ar .hero h1 { font-size: clamp(36px, 4vw, 60px); }
+.ar .lead { line-height: 1.8; }
+.ar :is(.stages strong, .badge strong, .reasons dt) { font-weight: 700; line-height: 1.4; }
+.ar .main-nav :is(a, button) { font-size: 16px; }
+.ar .hero-image { object-position: 60% 50%; }
+.ar [dir="ltr"] { unicode-bidi: isolate; }
+.ar address [dir="ltr"] { text-align: end; }
+.ar .intro p + p { margin-top: 14px; }
+.ar .source-list { display: grid; gap: 4px; margin-top: 14px; }
+.ar .source-list a { display: inline-block; padding-block: 6px; color: var(--navy); }
+.ar .rules { grid-template-columns: 1fr 1fr; }
+.ar .notice { padding: 24px 28px; border: var(--border); border-top: 3px solid var(--gold); border-radius: var(--radius); background: var(--white); }
+.ar .notice h3 { margin-bottom: 8px; }
+.ar .notice + .notice { margin-top: 24px; }
+.ar .programme-section .notice .text-link { margin-top: 6px; }
+@media (max-width: 680px) { .ar .rules { grid-template-columns: 1fr; } }

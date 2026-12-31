@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Footer from "@/components/Footer";
+import Frame from "@/components/Frame";
 import Header from "@/components/Header";
 import { basePath } from "@/lib/site";
 import "./globals.css";
@@ -33,10 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-GB" className={`${playfair.variable} ${inter.variable}`} data-scroll-behavior="smooth">
       <body>
-        <a href="#main" className="skip">Skip to content</a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <Frame header={<Header />} footer={<Footer />}>{children}</Frame>
       </body>
     </html>
   );
