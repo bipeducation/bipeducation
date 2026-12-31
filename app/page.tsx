@@ -1,8 +1,14 @@
 import Image from "next/image";
-import EnquiryForm from "@/components/EnquiryForm";
-import Header from "@/components/Header";
-import StartingPoint from "@/components/StartingPoint";
-import { asset, books, contact, links, programmes, recognition, services, social, whatsappLink } from "@/lib/site";
+import Link from "next/link";
+import NextStep from "@/components/NextStep";
+import PathwayMap from "@/components/PathwayMap";
+import { asset, books, contact, pageMeta, programmes, recognition, services, social } from "@/lib/site";
+
+export const metadata = pageMeta(
+  "BIPE | Postgraduate education, executive development and consultancy",
+  "British MBA, European Master’s and DBA routes, executive education and consultancy from the British Institute of Postgraduate Education.",
+  "/",
+);
 
 const organisation = {
   "@context": "https://schema.org",
@@ -23,171 +29,168 @@ const organisation = {
   sameAs: social.map(([, href]) => href),
 };
 
-// The hero picture is built from the BIPE logo: a circle cut by rising bars.
-function HeroMark() {
-  return (
-    <svg className="mark" viewBox="0 0 600 600" role="img" aria-label="A graduate in cap and gown holding a diploma">
-      <defs>
-        <clipPath id="disc"><circle cx="300" cy="300" r="300" /></clipPath>
-      </defs>
-      <g clipPath="url(#disc)">
-        <image href={asset("/images/graduate.jpg")} width="600" height="600" preserveAspectRatio="xMidYMid slice" />
-        <g transform="rotate(-45 300 300)" strokeLinecap="round" fill="none">
-          <path d="M-120 82H150" stroke="#fff" strokeWidth="84" />
-          <path d="M-120 82H150" stroke="#1f4e9e" strokeWidth="56" />
-          <path d="M-120 160H76" stroke="#fff" strokeWidth="84" />
-          <path d="M-120 160H76" stroke="#1f4e9e" strokeWidth="56" />
-          <path d="M-60 500H300" stroke="#fff" strokeWidth="84" />
-          <path d="M-60 578H420" stroke="#fff" strokeWidth="84" />
-          <path d="M-60 500H300" stroke="#ee3f3b" strokeWidth="56" />
-          <path d="M-60 578H420" stroke="#ee3f3b" strokeWidth="56" />
-        </g>
-      </g>
-    </svg>
-  );
-}
+const executive = services.find((s) => s.id === "executive-development")!;
+const consultancy = services.filter((s) => s !== executive);
 
 export default function Home() {
   return (
     <>
-      <a href="#main" className="skip">Skip to content</a>
-      <Header />
-      <main id="main">
-        <section className="hero wrap" id="top">
+      <section className="hero">
+        <div className="wrap hero-grid">
           <div>
-            <h1>Postgraduate degrees for working professionals</h1>
+            <h1>
+              <span>Developing Leaders.</span> <span>Strengthening Institutions.</span> <span>Creating Impact.</span>
+            </h1>
             <p className="lead">
-              Study for a UK MBA, a European Master’s or a Doctor of Business Administration without
-              leaving your job. We help you choose the right route and check your eligibility.
+              Postgraduate education, executive development and consultancy for working professionals and
+              the organisations they lead.
             </p>
             <div className="actions">
-              <a href="#programmes" className="button">Compare programmes</a>
-              <a href={whatsappLink} className="button outline">Ask on WhatsApp</a>
+              <Link href="/#education" className="button gold">Explore programmes</Link>
+              <Link href="/#consultancy" className="button ghost">For organisations</Link>
             </div>
           </div>
-          <HeroMark />
-        </section>
+          <Image className="hero-image" src={asset("/images/boardroom.webp")} alt="Senior colleagues in a boardroom overlooking a city" width={1800} height={1005} sizes="(max-width: 860px) 100vw, 60vw" preload />
+        </div>
+      </section>
 
-        <section className="recognition wrap" aria-label="Recognition and partners">
-          {recognition.map((r) => (
-            <div key={r.name}>
-              <Image src={asset(r.src)} alt="" width={r.w} height={r.h} />
-              <p><strong>{r.name}</strong>{r.note}</p>
-            </div>
+      <section className="wrap section intro" id="about">
+        <Image src={asset("/images/dr-asif-zaman.jpg")} alt="Portrait of Dr Asif Zaman" width={896} height={1152} sizes="(max-width: 860px) 70vw, 360px" />
+        <div>
+          <h2>A postgraduate institute built around working professionals</h2>
+          <p className="lead">
+            The British Institute of Postgraduate Education helps professionals move from specialist
+            courses to Master’s and doctoral study without leaving their careers.
+          </p>
+          <p>
+            BIPE is led by Dr Asif Zaman, PhD, Associate Professor and Head of the Department of
+            Accounting, Economics and Finance at Cardiff Metropolitan University.
+          </p>
+          <Link href="/about-us/" className="text-link">About BIPE and Dr Zaman</Link>
+        </div>
+      </section>
+
+      <section className="white" id="education">
+        <div className="wrap section">
+          <div className="heading">
+            <h2>Two divisions, one institute</h2>
+            <p className="lead">Education for your own career, or consultancy for your organisation.</p>
+          </div>
+          <PathwayMap />
+        </div>
+      </section>
+
+      <section className="wrap section" id="programmes">
+        <div className="heading">
+          <h2>Academic programmes</h2>
+          <p className="lead">Compare the level, credits and study time of each route.</p>
+        </div>
+        <ul className="cards">
+          {programmes.map((p) => (
+            <li key={p.id} className="card">
+              <h3><Link href={p.href}>{p.name}</Link></h3>
+              <p>{p.summary}</p>
+              <dl>
+                <div><dt>Level</dt><dd>{p.level}</dd></div>
+                <div><dt>Credits</dt><dd>{p.credits}</dd></div>
+                <div><dt>Study</dt><dd>{p.study}</dd></div>
+              </dl>
+            </li>
           ))}
-        </section>
+        </ul>
+      </section>
 
-        <section className="wrap section" id="programmes">
-          <h2>Four ways to study</h2>
-          <div className="programmes">
-            {programmes.map((p) => (
-              <article key={p.id}>
-                <h3><a href={p.href}>{p.name}</a></h3>
-                <p>{p.summary}</p>
-                <dl>
-                  {p.facts.map(([k, v]) => (
-                    <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-                  ))}
-                </dl>
-              </article>
+      <section className="feature" id="executive-education">
+        <Image src={asset("/images/executive-session.webp")} alt="A facilitator leading an executive session around a boardroom table" width={1200} height={894} sizes="(max-width: 860px) 100vw, 50vw" />
+        <div>
+          <h2>Executive Education</h2>
+          <p className="lead">{executive.text}</p>
+          <ul className="ticks columns">{[...executive.topics, "Finance for managers"].map((t) => <li key={t}>{t}</li>)}</ul>
+          <Link href="/corporate-training/#executive-development" className="text-link">Executive development at BIPE</Link>
+        </div>
+      </section>
+
+      <section className="navy" id="consultancy">
+        <div className="wrap section">
+          <div className="heading">
+            <h2>Corporate Training and Consultancy</h2>
+            <p className="lead">Practical work with your managers and teams, grounded in published research.</p>
+          </div>
+          <ul className="pillars">
+            {consultancy.map((s) => (
+              <li key={s.id}>
+                <h3><Link href={`/corporate-training/#${s.id}`}>{s.name}</Link></h3>
+                <p>{s.text}</p>
+              </li>
             ))}
-          </div>
-          <p className="hint">Ask us for current fees, start dates and part-time options. We confirm them in writing before you register.</p>
-        </section>
+          </ul>
+        </div>
+      </section>
 
-        <section className="blue">
-          <div className="wrap section">
-            <h2>Find your starting point</h2>
-            <StartingPoint />
-          </div>
-        </section>
-
-        <section className="wrap section person" id="dr-zaman">
-          <Image src={asset("/images/dr-asif-zaman.jpg")} alt="Portrait of Dr Asif Zaman" width={896} height={1152} sizes="(max-width: 800px) 90vw, 440px" />
+      <section className="wrap section split" id="research">
+        <div>
+          <h2>Research and Academic Development</h2>
+          <p className="lead">Research at BIPE starts with a real management problem and returns to practice.</p>
+          <Image src={asset("/images/library-study.webp")} alt="Postgraduate students working in a library" width={1200} height={800} sizes="(max-width: 860px) 100vw, 40vw" />
+        </div>
+        <div className="strands">
           <div>
-            <h2>Led by Dr Asif Zaman, PhD</h2>
-            <p className="lead">
-              Associate Professor and Head of the Department of Accounting, Economics and Finance at
-              Cardiff Metropolitan University, and founder and director of BIPE.
-            </p>
-            <p>
-              Dr Zaman has more than 20 years of teaching and professional practice, including Islamic
-              finance and corporate training in the UK and the Middle East. His PhD is in Islamic
-              banking, and his MBA is from the University of Wales.
-            </p>
-            <ul className="letters">
-              <li><strong>SFHEA</strong>Senior Fellow, Advance HE</li>
-              <li><strong>CMBE</strong>Certified Management &amp; Business Educator</li>
-              <li><strong>FAIA</strong>Academic Fellow, Association of International Accountants</li>
-              <li><strong>CIFE</strong>Certified Islamic Finance Executive</li>
-            </ul>
-            <a href={links.about} className="text-link">Read Dr Zaman’s full profile</a>
+            <h3>Doctoral research</h3>
+            <p>DBA candidates investigate an issue in their own organisation or sector, with one-to-one supervision.</p>
+            <Link href="/dba-doctorate/" className="text-link">See the DBA</Link>
           </div>
-        </section>
-
-        <section className="navy" id="corporate">
-          <Image src={asset("/images/corporate-training.jpg")} alt="A training session around a long boardroom table" width={1800} height={1200} sizes="(max-width: 900px) 100vw, 50vw" />
-          <div className="section">
-            <h2>Training and consultancy for organisations</h2>
-            <ul className="services">
-              {services.map((s) => (
-                <li key={s.name}><h3><a href={s.href}>{s.name}</a></h3><p>{s.text}</p></li>
+          <div>
+            <h3>Development for educators</h3>
+            <p>CPD in teaching and learning, educational leadership and curriculum design.</p>
+            <Link href="/teacher-training/" className="text-link">See Teacher Training</Link>
+          </div>
+          <div>
+            <h3>Published work</h3>
+            <ul className="book-list">
+              {books.map((b) => (
+                <li key={b.title}>
+                  <Image src={asset(b.src)} alt="" width={640} height={1023} sizes="80px" />
+                  <p><a href={b.href}>{b.title}</a>Dr Asif Zaman</p>
+                </li>
               ))}
             </ul>
           </div>
-        </section>
-
-        <section className="wrap section" id="books">
-          <h2>The books behind the training</h2>
-          <div className="books">
-            {books.map((b) => (
-              <article key={b.title}>
-                <Image src={asset(b.src)} alt={`Cover of ${b.title}`} width={640} height={1023} sizes="220px" />
-                <div>
-                  <h3>{b.title}</h3>
-                  <p><strong>{b.subtitle}</strong></p>
-                  <p>{b.text}</p>
-                  <a href={b.href} className="text-link">Buy on Amazon</a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="blue" id="enquire">
-          <div className="wrap section enquire">
-            <div>
-              <h2>Tell us what you want to do next</h2>
-              <p className="lead">Ask about entry requirements, fees and start dates, or training for your team.</p>
-              <address>
-                <a href={contact.phoneLink}>{contact.phone}</a>
-                <a href={`mailto:${contact.email}`}>{contact.email}</a>
-                <span>{contact.address.map((l) => <span key={l}>{l}</span>)}</span>
-              </address>
-            </div>
-            <EnquiryForm />
-          </div>
-        </section>
-      </main>
-
-      <footer className="wrap footer">
-        <div>
-          <Image src={asset("/images/bipe-logo.png")} alt="BIPE Consulting Ltd" width={600} height={219} />
-          <p>British Institute of Postgraduate Education (BIPE), Cardiff</p>
         </div>
-        <nav aria-label="Programmes">
-          {programmes.map((p) => <a key={p.id} href={p.href}>{p.menuName}</a>)}
-        </nav>
-        <nav aria-label="Social media">
-          {social.map(([n, h]) => <a key={n} href={h}>{n}</a>)}
-        </nav>
-        <nav aria-label="Legal">
-          <a href={links.privacy}>Privacy policy</a>
-          <a href={links.terms}>Terms and conditions</a>
-          <a href={links.account}>My account</a>
-        </nav>
-        <p className="copyright">© {new Date().getFullYear()} BIPE Consulting Ltd</p>
-      </footer>
+      </section>
+
+      <section className="white" id="partnerships">
+        <div className="wrap section">
+          <div className="heading">
+            <h2>International Partnerships</h2>
+            <p className="lead">Our degrees are awarded by partner institutions. BIPE guides applicants and supports learners.</p>
+          </div>
+          <ul className="partners">
+            <li><h3>Euro American Institute, Malta</h3><p>Awards the European Master’s and DBA. Licensed as a Higher Education Institution by the Malta Further and Higher Education Authority.</p></li>
+            <li><h3>NCC Education, UK</h3><p>Awards the Level 7 Diploma in Business Management that leads to the British MBA. BIPE is an accredited centre.</p></li>
+            <li><h3>Your institution</h3><p>We welcome enquiries from universities, colleges, schools and employers.</p><Link href="/contact-us/" className="text-link">Propose a partnership</Link></li>
+          </ul>
+          <ul className="recognition" aria-label="Registrations and memberships">
+            {recognition.map((r) => (
+              <li key={r.name}>
+                <Image src={asset(r.src)} alt="" width={r.w} height={r.h} />
+                <p><strong>{r.name}</strong>{r.note}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="wrap section split" id="why">
+        <h2>Why choose BIPE?</h2>
+        <dl className="reasons">
+          <div><dt>Academic leadership</dt><dd>Led by a serving university head of department with more than 20 years of teaching and professional practice.</dd></div>
+          <div><dt>Study that fits your work</dt><dd>Online and blended routes, with part-time options on most degrees.</dd></div>
+          <div><dt>A clear path upwards</dt><dd>Progress from a professional course to a Master’s and on to a doctorate.</dd></div>
+          <div><dt>Research you can apply</dt><dd>Training and consultancy grounded in Dr Zaman’s published books on finance and team performance.</dd></div>
+        </dl>
+      </section>
+
+      <NextStep title="Speak to us about your next step" text="Tell us what you have studied or what your organisation needs. We will suggest a suitable route." />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation).replace(/</g, "\\u003c") }} />
     </>
   );

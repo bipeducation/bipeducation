@@ -1,30 +1,33 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { asset, links, programmes, whatsappLink } from "@/lib/site";
-
-const sections = [
-  ["Corporate", "#corporate"],
-  ["Dr Asif Zaman", "#dr-zaman"],
-  ["Books", "#books"],
-];
+import { asset, mainNav } from "@/lib/site";
 
 export default function Header() {
-  const [open, setOpen] = useState(false);
-  const button = useRef<HTMLButtonElement>(null);
+  const path = usePathname().replace(/\/?$/, "/");
+  const [menu, setMenu] = useState(false); // whole menu, small screens
+  const [group, setGroup] = useState(false); // Education list, wide screens
   const header = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const groupButton = useRef<HTMLButtonElement>(null);
+
+  const close = () => {
+    setMenu(false);
+    setGroup(false);
+  };
 
   useEffect(() => {
-    if (!open) return;
+    if (!menu && !group) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        button.current?.focus();
-      }
+      if (e.key !== "Escape") return;
+      (menu ? menuButton : groupButton).current?.focus();
+      close();
     };
     const onPointer = (e: PointerEvent) => {
-      if (!header.current?.contains(e.target as Node)) setOpen(false);
+      if (!header.current?.contains(e.target as Node)) close();
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointer);
@@ -32,47 +35,40 @@ export default function Header() {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointer);
     };
-  }, [open]);
-
-  const close = () => setOpen(false);
+  }, [menu, group]);
 
   return (
     <header className="header" ref={header}>
       <div className="wrap header-row">
-        <a href="#top" className="logo" onClick={close}>
+        <Link href="/" className="logo" onClick={close}>
           <Image src={asset("/images/bipe-logo.png")} alt="BIPE Consulting Ltd, home" width={600} height={219} loading="eager" />
-        </a>
-        <nav className="desktop-nav" aria-label="Main">
-          <a href="#programmes">Programmes</a>
-          {sections.map(([label, href]) => (
-            <a key={href} href={href}>{label}</a>
-          ))}
-          <a href={links.account}>My account</a>
+        </Link>
+        <nav id="main-menu" className="main-nav" aria-label="Main" data-open={menu}>
+          <ul>
+            {mainNav.map((item) => {
+              const here = path === item.href || item.children?.some((c) => c.href === path);
+              return item.children ? (
+                <li key={item.name} className="nav-group">
+                  <button ref={groupButton} type="button" aria-expanded={group} aria-controls="education-menu" data-here={here} onClick={() => setGroup(!group)}>
+                    {item.name}
+                  </button>
+                  <ul id="education-menu" data-open={group}>
+                    {item.children.map((c) => (
+                      <li key={c.href}><Link href={c.href} aria-current={path === c.href ? "page" : undefined} onClick={close}>{c.name}</Link></li>
+                    ))}
+                  </ul>
+                </li>
+              ) : (
+                <li key={item.name}><Link href={item.href} aria-current={here ? "page" : undefined} onClick={close}>{item.name}</Link></li>
+              );
+            })}
+          </ul>
         </nav>
-        <a href="#enquire" className="button small" onClick={close}>Enquire</a>
-        <button
-          ref={button}
-          type="button"
-          className="menu-button"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? "Close" : "Menu"}
+        <Link href="/contact-us/" className="button small" onClick={close}>Enquire</Link>
+        <button ref={menuButton} type="button" className="menu-button" aria-expanded={menu} aria-controls="main-menu" onClick={() => setMenu(!menu)}>
+          {menu ? "Close" : "Menu"}
         </button>
       </div>
-      <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile" hidden={!open}>
-        <p>Programmes</p>
-        {programmes.map((p) => (
-          <a key={p.id} href={p.href} className="major" onClick={close}>{p.menuName}</a>
-        ))}
-        <p>BIPE</p>
-        {sections.map(([label, href]) => (
-          <a key={href} href={href} onClick={close}>{label}</a>
-        ))}
-        <a href={links.account} onClick={close}>My account</a>
-        <a href={whatsappLink} onClick={close}>Message us on WhatsApp</a>
-      </nav>
     </header>
   );
 }

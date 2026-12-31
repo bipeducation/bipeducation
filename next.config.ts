@@ -6,6 +6,7 @@ const staticExport = process.env.STATIC_EXPORT === "1";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  trailingSlash: true, // same address style as the WordPress site
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   ...(staticExport ? { output: "export", images: { unoptimized: true } } : {}),
 };
